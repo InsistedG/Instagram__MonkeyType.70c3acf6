@@ -261,9 +261,6 @@ class GenericTypeRewriter(Generic[T], ABC):
     def make_anonymous_typed_dict(self, required_fields, optional_fields): ...
 
     @abstractmethod
-    def make_builtin_typed_dict(self, name, annotations, total): ...
-
-    @abstractmethod
     def generic_rewrite(self, typ): ...
 
     @abstractmethod
@@ -315,21 +312,6 @@ class GenericTypeRewriter(Generic[T], ABC):
                 name: self.rewrite(typ) for name, typ in optional_fields.items()
             },
         )
-
-    def rewrite_TypedDict(self, typed_dict):
-        if is_anonymous_typed_dict(typed_dict):
-            return self.rewrite_anonymous_TypedDict(typed_dict)
-        return self.make_builtin_typed_dict(
-            typed_dict.__name__,
-            {
-                name: self.rewrite(typ)
-                for name, typ in typed_dict.__annotations__.items()
-            },
-            total=typed_dict.__total__,
-        )
-
-    def rewrite_Union(self, union):
-        return self._rewrite_container(Union, union)
 
     def rewrite(self, typ):
         if is_any(typ):
