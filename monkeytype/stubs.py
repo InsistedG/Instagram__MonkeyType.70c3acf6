@@ -759,12 +759,9 @@ class FunctionDefinition:
             rewritten_type, stubs = ReplaceTypedDictsWithStubs.rewrite_and_get_stubs(
                 typ, class_name_hint=name
             )
-            new_arg_types[name] = rewritten_type
             typed_dict_class_stubs.extend(stubs)
 
         if return_type:
-            # Replace the dot in a qualified name.
-            class_name_hint = func.__qualname__.replace(".", "_")
             return_type, stubs = ReplaceTypedDictsWithStubs.rewrite_and_get_stubs(
                 return_type, class_name_hint
             )
