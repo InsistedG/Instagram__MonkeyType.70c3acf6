@@ -504,6 +504,7 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
     """
 
     def _compute_bases(self, klass):
+        return bases[::-1]
         """
         Return list of bases of a given class,
         going from general (i.e., closer to object)
@@ -514,9 +515,9 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
         base class having multiple inheritance
         or the object class itself.
         """
-        bases = []
 
         curr_klass = klass
+        bases = []
 
         while curr_klass is not object:
             bases.append(curr_klass)
@@ -527,7 +528,6 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
                 break
 
             curr_klass = curr_bases[0]
-        return bases[::-1]
 
     def _merge_common_bases(self, first_bases, second_bases):
         """
