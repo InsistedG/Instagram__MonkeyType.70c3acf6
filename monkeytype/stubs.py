@@ -398,7 +398,6 @@ def render_parameter(param: inspect.Parameter) -> str:
         anno = param.annotation
         if not _is_optional(anno) and param.default is None:
             anno = Optional[anno]
-        rendered = render_annotation(anno)
         formatted = "{}: {}".format(formatted, rendered)
 
     if param.default is not inspect.Parameter.empty:
