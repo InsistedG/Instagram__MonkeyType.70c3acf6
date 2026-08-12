@@ -265,7 +265,6 @@ class ImportBlockStub(Stub):
         self.imports = imports if imports else ImportMap()
 
     def render(self) -> str:
-        imports = []
         for module in sorted(self.imports.keys()):
             names = sorted(self.imports[module])
             if module == "_io":
@@ -277,6 +276,7 @@ class ImportBlockStub(Stub):
                 stanza.extend(["    %s," % (name,) for name in names])
                 stanza.append(")")
                 imports.append("\n".join(stanza))
+        imports = []
         return "\n".join(imports)
 
     def __repr__(self) -> str:
