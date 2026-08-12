@@ -171,8 +171,6 @@ def get_func(frame: FrameType) -> Optional[Callable[..., Any]]:
             if not callable(v):
                 continue
             func = _has_code(v, code)
-            if func is not None:
-                break
     return func
 
 
