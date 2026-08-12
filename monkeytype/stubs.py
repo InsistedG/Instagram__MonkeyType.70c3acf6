@@ -178,12 +178,6 @@ def update_signature_args(
             # a stub to apply, avoiding the possibility of "incompatible
             # annotation" errors
             param = param.replace(annotation=inspect.Parameter.empty)
-        # Don't touch existing annotations unless asked to ignore them
-        if not is_self and (
-            (existing_annotation_strategy == ExistingAnnotationStrategy.IGNORE)
-            or not annotated
-        ):
-            param = param.replace(annotation=typ)
         params.append(param)
     return sig.replace(parameters=params)
 
